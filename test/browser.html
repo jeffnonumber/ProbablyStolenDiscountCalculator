@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Discount calculator checks</title>
+<pre id="report">Waiting for both layouts…</pre>
+<iframe title="Desktop" width="1280" height="720" src="../docs/"></iframe>
+<iframe title="Phone" width="390" height="844" src="../docs/"></iframe>
+<script>
+function check(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function exercise(frame) {
+  const doc = frame.contentDocument;
+  const find = selector => doc.querySelector(selector);
+  const input = (id, value) => {
+    const field = find(id);
+    field.value = value;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const buttons = [...doc.querySelectorAll('#offers button')];
+  const numbers = i => [...buttons[i].closest('tr').querySelectorAll('td')].map(cell => cell.textContent);
+  const breakdown = () => find('#details').innerText;
+  const fresh = () => !find('#goods').value && !find('#budget').value &&
+    !find('[aria-pressed=true]') && buttons.every(b => b.disabled);
+  const fits = () => doc.documentElement.scrollWidth <= doc.documentElement.clientWidth;
+
+  check(buttons.length === 9 && fresh(), 'Start with two blank fields and nine offers');
+  find('#example').click();
+  check(numbers(2).join('/') === '750/750/750/+250', 'Example');
+  check(buttons[2].textContent.includes('Best guaranteed cash'), 'Highlight the best discount');
+  check(fits(), 'Comparison fits viewport');
+  buttons[2].click();
+  check(breakdown().includes('Exact fit'), 'Exact match');
+  buttons[1].click();
+  check(breakdown().includes('300 CR over budget'), 'Shortfall');
+  buttons[3].click();
+  check(breakdown().includes('500 CR left to spend'), 'Unused budget');
+  check(fits() && find('#details').offsetHeight > 0, 'Breakdown fits and is visible');
+
+  input('#goods', '400');
+  input('#budget', '1000');
+  check(buttons[8].textContent.includes('Best if accepted'), 'Conditional highlight');
+  buttons[6].click();
+  check(numbers(6).join('/') === '500/850/500/+100' && breakdown().includes('350 CR left'), 'Markup');
+  input('#goods', '800');
+  input('#budget', '300');
+  buttons[2].click();
+  buttons[3].click();
+  check(numbers(3).join('/') === '400/600/400/+100', 'Offers are independent');
+  input('#budget', '0');
+  check(numbers(3)[2] === '0' && !find('.winner'), 'Zero budget');
+  for (const value of ['', '-5', '1.23']) {
+    input('#budget', value);
+    check(!find('[aria-pressed=true]') && numbers(3)[2] === '—', 'Clear stale payment');
+  }
+  find('#example').click();
+  buttons[1].click();
+  find('#clear').click();
+  check(fresh() && doc.activeElement === find('#goods'), 'Clear and refocus');
+  find('#help').click();
+  check(find('dialog').open, 'Help opens');
+  find('dialog button').click();
+  check(!find('dialog').open, 'Help closes');
+}
+
+window.addEventListener('load', () => {
+  const report = document.getElementById('report');
+  for (const frame of document.querySelectorAll('iframe')) {
+    try { exercise(frame); }
+    catch (e) { report.textContent = frame.title + ' failed: ' + e.message; return; }
+  }
+  report.textContent = 'PASS desktop and phone';
+});
+</script>

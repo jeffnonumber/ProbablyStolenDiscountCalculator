@@ -1,0 +1,28 @@
+name: Calculator tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  calculator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check offer maths
+        run: node --test
+      - name: Check the comparison at desktop and phone widths
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS -o /dev/null http://127.0.0.1:8080/docs/
+          google-chrome --headless --disable-gpu --dump-dom --virtual-time-budget=4000 \
+            http://127.0.0.1:8080/test/browser.html > "$RUNNER_TEMP/check.html"
+          grep 'id="report"' "$RUNNER_TEMP/check.html"
+          grep -q '>PASS desktop and phone</pre>' "$RUNNER_TEMP/check.html"
