@@ -1,0 +1,6 @@
+{
+  "name": "probably-stolen-discount-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test"}
+}
