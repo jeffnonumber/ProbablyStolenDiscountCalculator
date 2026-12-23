@@ -32,7 +32,7 @@ const rows = offers.map((offer, index) => {
     label(offer) + conditional + '<span class="award"></span></span>';
   title.append(button);
   row.append(title);
-  const cells = ['Adjusted goods value', 'Adjusted customer budget', 'Cash received', 'Cash change']
+  const cells = ['Adjusted goods value', 'Adjusted customer budget', 'Max payout', 'Change in max payout']
     .map(name => {
       const cell = row.insertCell();
       cell.dataset.title = name;
@@ -128,7 +128,8 @@ function render() {
 
   get('tip').textContent = !results.length
     ? 'Showing percentage adjustments. Enter both amounts to see credits.'
-    : 'Cash change is measured against no bargain. Markups can be refused.';
+    : 'Actual payout may be lower if the items sold cannot exactly match the customer’s budget. ' +
+      'Changes are relative to no bargain. Markups can be refused.';
   renderSelection();
 }
 
