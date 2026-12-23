@@ -72,7 +72,8 @@ thead th { height: 55px; font-weight: 550 }
 thead th:nth-child(1) { width: 30% }
 thead th:nth-child(2) { width: 17% }
 thead th:nth-child(3) { width: 20% }
-thead th:nth-child(4) { width: 17% }
+thead th:nth-child(4) { width: 15% }
+thead th:last-child { text-wrap: balance }
 th:first-child { text-align: left; padding-left: 22px }
 tr > :last-child { padding-right: 22px }
 tbody { color: #e2e8ef }
@@ -168,7 +169,7 @@ dialog a { font-size: 14px }
   thead th { font-size: 10.5px; height: 56px }
   thead th:nth-child(1) { width: 24% }
   thead th:nth-child(2), thead th:nth-child(3) { width: 21% }
-  thead th:nth-child(4) { width: 18% }
+  thead th:nth-child(4) { width: 16% }
   td { font-size: 12px }
   tbody button { font-size: 12px; line-height: 1.2 }
   .award, tbody small { font-size: 10px; margin-top: 2px }
