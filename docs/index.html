@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Compare discounts, markups and cash received when selling goods in Probably Stolen.">
+  <title>Discount Calculator · Probably Stolen</title>
+  <link rel="icon" href="./tag.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <p class="brand"><img src="./tag.svg" width="24" height="24" alt="">Probably Stolen</p>
+      <h1>Discount Calculator</h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel inputs" aria-labelledby="sale-heading">
+      <div class="heading">
+        <h2 id="sale-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8v3H8zM8 13h.25m3.75 0h.25M16 13v4m-8 0h.25m3.75 0h.25"/></svg>Sale details</h2>
+        <button id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Clear</button>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="goods">Goods value before bargaining</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
+            <input id="goods" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1,000" aria-describedby="goods-error note">
+            <span>CR</span>
+          </div>
+          <p id="goods-error" class="error" role="alert"></p>
+        </div>
+        <div>
+          <label for="budget">Customer budget before bargaining</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6q0-2 2-2h13v4M3 6q0 2 2 2h16v12H5q-2 0-2-2V6M21 12h-5a2 2 0 0 0 0 4h5"/></svg>
+            <input id="budget" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 500" aria-describedby="budget-error">
+            <span>CR</span>
+          </div>
+          <p id="budget-error" class="error" role="alert"></p>
+        </div>
+      </div>
+      <button id="example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM20 2v4m-2-2h4"/></svg>Load example</button>
+      <p id="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg><span>The game rounds each item separately. Rounding the total here may give a slightly different payment.</span></p>
+    </section>
+
+    <section class="panel comparison" aria-labelledby="comparison-heading">
+      <div class="heading">
+        <h2 id="comparison-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19v-6m7 6V5m7 14V9" stroke-width="3.5"/></svg>Offer comparison</h2>
+        <button id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2.3M12 17h.01"/></svg>How it works</button>
+      </div>
+      <table aria-labelledby="comparison-heading" aria-describedby="tip">
+        <thead><tr>
+          <th scope="col">Selling offer</th>
+          <th scope="col">Adjusted<br>goods value</th>
+          <th scope="col">Adjusted<br>customer budget</th>
+          <th scope="col">Cash<br>received</th>
+          <th scope="col">Cash<br>change</th>
+        </tr></thead>
+        <tbody id="offers"></tbody>
+      </table>
+      <p id="tip" role="status">Enter both amounts to compare offers in credits.</p>
+    </section>
+
+    <section class="panel receipt" id="breakdown" aria-labelledby="details-heading">
+      <h2 id="details-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l2 1.5L9 3l3 1.5L15 3l2 1.5L19 3v18l-2-1.5-2 1.5-3-1.5L9 21l-2-1.5L5 21zM9 9h6m-6 5h4"/></svg>Offer breakdown</h2>
+      <div id="details" aria-live="polite"></div>
+    </section>
+    <noscript>Enable JavaScript to compare selling offers.</noscript>
+  </main>
+
+  <dialog aria-labelledby="guide-title">
+    <div class="heading">
+      <h2 id="guide-title">How it works</h2>
+      <form method="dialog"><button aria-label="Close help" autofocus>✕</button></form>
+    </div>
+    <p>Enter the full quote for goods the customer will buy, even if they can't afford it. Include existing shop and customer modifiers. Use the budget they have left before this bargain.</p>
+    <h3>Each row starts from the same two amounts</h3>
+    <p>Discounts raise the customer's budget by twice the discount percentage. Accepted markups of 10%, 25%, 50% and 75% cut the budget by 10%, 15%, 20% and 25% respectively. The customer can refuse a markup or leave.</p>
+    <h3>What you take home</h3>
+    <p>Cash received is the lower of the two adjusted amounts. Cash change compares this with selling without a bargain. If you confirm an over-budget sale, some goods can change hands without full payment.</p>
+    <p><b>Best guaranteed cash</b> compares discounts and no bargain. <b>Best if accepted</b> appears only when a markup would pay more. All ties are shown.</p>
+    <p>For example, with 1,000 CR of goods and a 500 CR budget, 25% off makes both amounts 750 CR. You earn 250 CR more.</p>
+    <a href="https://probably-stolen.nicokobo.com/en/wiki/terms/trading-and-bargaining" target="_blank" rel="noopener noreferrer">Trading rules ↗</a>
+  </dialog>
+</body>
+</html>

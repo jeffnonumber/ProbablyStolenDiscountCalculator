@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 108" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#192639"/><stop offset=".65" stop-color="#506688"/><stop offset="1" stop-color="#e48a5b"/>
+    </linearGradient>
+    <pattern id="windows" width="20" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#445770" d="M0 2h3v3H0zM5 2h3v3H5zM10 2h3v3h-3zM15 9h3v3h-3zM5 9h3v3H5z"/>
+      <path fill="#f1a451" d="M15 2h2v2h-2zM1 10h2v1H1z"/>
+    </pattern>
+    <pattern id="awning" width="15" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-31)">
+      <path fill="#a54629" d="M0 0h15v14H0z"/><path fill="#ed8437" d="M0 0h8v14H0z"/>
+    </pattern>
+    <pattern id="grate" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#293344" d="M0 0h4v2H0z"/>
+    </pattern>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffe191"/><stop offset=".45" stop-color="#f79436"/><stop offset="1" stop-color="#923c24"/></linearGradient>
+    <path id="towers" d="M90 108V36h42v19h12V20h32v16h34V7h25v58h19V45h17V17h20V8h18v42h12V34h29v58h99V10h80v98z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h560v108H0z"/>
+  <circle cx="261" cy="24" r="12" fill="#ffd497"/>
+  <path fill="#687891" opacity=".7" d="M154 25h99v2h-99zM234 31h35v2h-35zM257 21h48v1h-48zM151 8h73v2h-73z"/>
+  <path fill="#30425e" d="M116 85V4h50v26h44V4h12v39h21v-8h15v10h14V26h28V0h9v4h13v21h14V11h28v74z"/>
+  <use href="#towers" fill="#202f48"/><use href="#towers" fill="url(#windows)" opacity=".65"/>
+  <path fill="#101a2a" d="M0 108V8h69v22h26V10h55v52h20V39h14V22h17v50h18V48h27v41h36V27h24V13h27v24h14V0h23v108zM451 0h109v108H451z"/>
+  <path fill="url(#windows)" d="M220 54h21v32h-21zM286 34h12v39h-12zM304 18h14v23h-14zM192 30h7v35h-7zM466 12h77v77h-77z"/>
+  <path fill="#ffa552" d="M286 31h2v24h-2zM228 45h6v2h-6zM314 8h1v2h-1zM477 3h4v36h-4z"/>
+  <g stroke="#0b111d" fill="none">
+    <path stroke-width="2" d="M174 11Q261 67 357 0M250 0v101m-10-90h22m-25 8h28M452 0q18 47 68 45"/>
+    <path d="M133 0q86 55 117 11 55 42 150-13M142 0q52 60 108 19 25 23 136-25M250 17q39 52 128-12"/>
+  </g>
+  <path fill="#0b121e" d="M298 108V43h18V24h39V0h59v12h41v64h22v32z"/>
+  <path fill="#263449" d="M352 0h6v22h-6zM363 5h33v16h-33zM400 0h10v18h-10zM418 16h30v56h-30z"/>
+  <path fill="url(#grate)" d="M365 7h29v12h-29zM421 25h24v46h-24z"/>
+  <path fill="#d96331" d="M316 22h108v3H316zM312 26h114v29H312z"/>
+  <path fill="#301e25" d="M314 28h110v25H314z"/>
+  <path fill="#ffbd53" d="M318 31h2v19h-2zM418 31h2v19h-2zM322 48h8v2h-8zM408 48h8v2h-8z"/>
+  <!-- Block lettering on the shop sign -->
+  <g fill="#ffcc6b" fill-rule="evenodd">
+    <path d="M336 49V32h14v11h-10v6zm4-14v5h6v-5zM354 49V32h14v17h-4v-6h-6v6zm4-14v5h6v-5z"/>
+    <path d="M372 32h4v13h3v-8h4v8h3V32h4v17h-18zM394 49V32h4v4h3v3h3v-7h4v17h-4v-5h-3v-3h-3v8z"/>
+  </g>
+  <path fill="url(#awning)" d="M309 57h121l8 13H301z"/>
+  <path fill="#783227" d="M301 70h137v4H301z"/>
+  <path fill="url(#light)" d="M310 76h68v32h-68zM386 76h42v32h-42z"/>
+  <path fill="#4b2624" d="M310 84h68v2h-68zM326 76h3v32h-3zM359 76h3v32h-3zM389 80h36v2h-36zM405 78h4v30h-4zM310 97h68v11h-68z"/>
+  <path fill="#10151f" d="M0 108V83h166V60h19v16h20v17h29v6h21V86h16V65h22v21h9v22zM308 99h80v9h-80zM314 99v-8h9v8m11 0v-6h12v6m20 0v-9h7v9M426 102h9V89h35V68h60v40H426zM451 0h3v102h-3z"/>
+  <path fill="#f6984a" d="M267 70h23v2h-23zM272 77h11v1h-11zM434 33h4v14h-4zM220 94h7v2h-7z"/>
+</svg>
