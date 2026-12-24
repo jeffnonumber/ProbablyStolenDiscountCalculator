@@ -178,12 +178,6 @@ function clear() {
 
 fields.forEach(field => field.addEventListener('input', render));
 get('clear').addEventListener('click', () => { clear(); fields[0].focus(); });
-get('example').addEventListener('click', () => {
-  fields[0].value = '1,000';
-  fields[1].value = '500';
-  selected = null;
-  render();
-});
 get('help').addEventListener('click', () => get('guide-title').closest('dialog').showModal());
 narrow.addEventListener('change', renderSelection);
 window.addEventListener('pageshow', clear);
