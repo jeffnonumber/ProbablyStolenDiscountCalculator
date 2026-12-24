@@ -23,6 +23,8 @@ function exercise(frame) {
   const fresh = () => !find('#goods').value && !find('#budget').value &&
     !find('[aria-pressed=true]') && buttons.every(b => b.disabled);
   const fits = () => doc.documentElement.scrollWidth <= doc.documentElement.clientWidth;
+  const language = find('#language');
+  if (doc.documentElement.lang !== 'en-GB') language.click();
 
   check(buttons.length === 9 && fresh(), 'Start with two blank fields and nine offers');
   find('#example').click();
@@ -31,6 +33,23 @@ function exercise(frame) {
   check(fits(), 'Comparison fits viewport');
   buttons[2].click();
   check(breakdown().includes('Exact fit'), 'Exact match');
+  check(language.textContent.trim() === '简体中文', 'Switch names the target language');
+  language.click();
+  check(doc.documentElement.lang === 'zh-Hans' && language.textContent.trim() === 'English',
+    'Switch to Simplified Chinese');
+  check(find('#goods').value === '1,000' && find('#budget').value === '500' &&
+    numbers(2).join('/') === '750/750/750/+250', 'Switch preserves inputs and amounts');
+  check(buttons[2].getAttribute('aria-pressed') === 'true' && breakdown().includes('降价 25%') &&
+    breakdown().includes('刚好用完预算') && find('#details').offsetHeight > 0 && fits(),
+    'Selected discount remains visible and translated');
+  check(buttons[2].textContent.includes('稳妥首选') && buttons[5].textContent.includes('加价 10%') &&
+    find('#tip').textContent.includes('实际收款'), 'Translate awards, markups and the payout caveat');
+  find('#help').click();
+  check(find('dialog').open && find('dialog').innerText.includes('最高收款额') &&
+    find('dialog button').getAttribute('aria-label') === '关闭说明', 'Translate help and close label');
+  find('dialog button').click();
+  language.click();
+  check(doc.documentElement.lang === 'en-GB' && breakdown().includes('Exact fit'), 'Switch back');
   buttons[1].click();
   check(breakdown().includes('300 CR over budget'), 'Shortfall');
   buttons[3].click();
@@ -53,6 +72,10 @@ function exercise(frame) {
     input('#budget', value);
     check(!find('[aria-pressed=true]') && numbers(3)[2] === '—', 'Clear stale payment');
   }
+  language.click();
+  check(find('#budget-error').textContent.includes('正整数') && find('#budget').value === '1.23',
+    'Translate validation without resetting invalid input');
+  language.click();
   find('#example').click();
   buttons[1].click();
   find('#clear').click();
