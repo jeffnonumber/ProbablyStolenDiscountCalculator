@@ -27,8 +27,9 @@ function exercise(frame) {
   if (doc.documentElement.lang !== 'en-GB') language.click();
 
   check(buttons.length === 9 && fresh(), 'Start with two blank fields and nine offers');
-  find('#example').click();
-  check(numbers(2).join('/') === '750/750/750/+250', 'Example');
+  input('#goods', '1,000');
+  input('#budget', '500');
+  check(numbers(2).join('/') === '750/750/750/+250', '25% discount on manually entered amounts');
   check(buttons[2].textContent.includes('Best guaranteed cash'), 'Highlight the best discount');
   check(fits(), 'Comparison fits viewport');
   buttons[2].click();
@@ -76,8 +77,9 @@ function exercise(frame) {
   check(find('#budget-error').textContent.includes('正整数') && find('#budget').value === '1.23',
     'Translate validation without resetting invalid input');
   language.click();
-  find('#example').click();
+  input('#budget', '300');
   buttons[1].click();
+  check(buttons[1].getAttribute('aria-pressed') === 'true', 'Correcting the budget restores selection controls');
   find('#clear').click();
   check(fresh() && doc.activeElement === find('#goods'), 'Clear and refocus');
   find('#help').click();
