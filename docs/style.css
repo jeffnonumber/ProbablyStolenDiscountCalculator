@@ -36,7 +36,11 @@ header {
 }
 .brand { gap: 10px; font: bold 14px var(--mono); color: var(--amber); text-transform: uppercase; letter-spacing: .16em }
 h1 { font-size: clamp(38px,4.3vw,56px); font-weight: 760; letter-spacing: -.052em; margin-top: 8px; line-height: 1.08 }
-main { display: grid; grid-template-columns: 31.5% 1fr; gap: 20px 24px; grid-template-rows: auto 1fr; padding-block: 28px 40px }
+.language { padding-block: 5px }
+#language { min-width: 88px; font-size: 14px }
+#language svg { color: var(--amber) }
+:lang(zh-Hans):is(h1, h2, .brand, #details strong) { letter-spacing: normal }
+main { display: grid; grid-template-columns: 31.5% 1fr; gap: 20px 24px; grid-template-rows: auto 1fr; padding-bottom: 40px }
 .panel, dialog { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px }
 .inputs, .receipt, dialog { padding: 21px 23px }
 .heading { justify-content: space-between; gap: 6px }
@@ -117,7 +121,8 @@ dialog a { font-size: 14px }
 @media (max-height: 825px) and (min-width: 896px) {
   .mast { padding-block: 22px }
   h1 { font-size: 44px }
-  main { padding-block: 18px; row-gap: 14px }
+  .language { padding-block: 0 }
+  main { padding-bottom: 18px; row-gap: 14px }
   .comparison .heading { padding-block: 10px }
   tbody button { min-height: 46px }
   .inputs, .receipt { padding-block: 15px }
@@ -134,7 +139,8 @@ dialog a { font-size: 14px }
 }
 @media (max-width: 895px) {
   .mast { padding-block: 24px }
-  main { display: block; padding-top: 16px }
+  .language { padding-block: 2px }
+  main { display: block }
   .inputs { margin-bottom: 16px; padding-block: 12px 16px }
   .fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 8px 0 14px }
   #example { width: auto; padding-inline: 14px; float: right; margin-left: 8px }
